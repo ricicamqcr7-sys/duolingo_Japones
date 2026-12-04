@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakura Nihongo · Aprende japonés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+<header>
+  <svg class="torii" viewBox="0 0 100 80" aria-hidden="true"><path d="M3 14Q50 2 97 14L93 25Q50 14 7 25Z"/><rect x="15" y="27" width="70" height="6"/><rect x="21" y="16" width="8" height="64"/><rect x="71" y="16" width="8" height="64"/></svg>
+  <div><h1>桜日本語 <span>Sakura Nihongo</span></h1><p>Aprende japonés entre cerezos y templos</p></div>
+</header>
+<nav aria-label="Secciones">
+  <button class="tab active" data-tab="kana">Kana</button>
+  <button class="tab" data-tab="vocab">Vocabulario</button>
+  <button class="tab" data-tab="quiz">Quiz</button>
+  <button class="tab" data-tab="progress">Progreso</button>
+</nav>
+<main>
+  <section id="kana" class="panel active">
+    <h2>Kana 仮名</h2>
+    <div class="switch"><button id="btnHira" class="pill on">ひらがな</button><button id="btnKata" class="pill">カタカナ</button></div>
+    <p class="hint">Toca un carácter para ver su sonido y escucharlo.</p>
+    <div id="kanaGrid" class="grid"></div>
+  </section>
+  <section id="vocab" class="panel">
+    <h2>Vocabulario 単語</h2>
+    <div id="card" class="card" tabindex="0" role="button" aria-label="Girar tarjeta"><div id="cardJp" class="jp"></div><div id="cardBack"></div></div>
+    <div class="row"><button id="prev" class="pill">← Anterior</button><span id="count"></span><button id="next" class="pill">Siguiente →</button></div>
+  </section>
+  <section id="quiz" class="panel">
+    <h2>Quiz 試験</h2>
+    <div id="quizBox"></div>
+  </section>
+  <section id="progress" class="panel">
+    <h2>Progreso 進歩</h2>
+    <form id="form" novalidate>
+      <label>Nombre <input id="name" autocomplete="name"></label>
+      <label>Correo <input id="email" type="email" autocomplete="email"></label>
+      <label>Nivel <select id="level"><option value="">Elige…</option><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></label>
+      <p id="lastScore" class="hint">Completa un quiz para guardar tu resultado.</p>
+      <p id="errors" class="err" role="alert"></p>
+      <button class="pill on" type="submit">Guardar resultado</button>
+    </form>
+    <div class="scroll"><table><thead><tr><th>Alumno</th><th>Nivel</th><th>Aciertos</th><th>%</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="total" class="hint"></p>
+  </section>
+</main>
+<svg class="pagoda" viewBox="0 0 120 170" aria-hidden="true"><g><path d="M60 4V22"/><path d="M52 24L60 14L68 24Z"/><path d="M30 46L60 24L90 46L100 54H20Z"/><rect x="38" y="54" width="44" height="18"/><path d="M20 88L60 62L100 88L112 98H8Z"/><rect x="32" y="98" width="56" height="20"/><path d="M8 136L60 104L112 136L120 146H0Z"/><rect x="22" y="146" width="76" height="24"/></g></svg>
+<footer>© Sakura Nihongo · Proyecto escolar</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+:root{--red:#c8382b;--pink:#f7b7c8;--sakura:#ffdbe6;--cream:#fff8f1;--ink:#2b1d2e;--night:#3a2347;--gold:#d9a441}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#ffe3ec 0%,var(--cream) 55%,#fbe4d3 100%);padding-bottom:150px;position:relative}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+header{display:flex;align-items:center;gap:16px;justify-content:center;padding:28px 16px 8px;text-align:center}
+.torii{width:84px;fill:var(--red);filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+h1{font-family:"Noto Serif JP",serif;margin:0;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--night)}
+h1 span{display:block;font-size:.45em;letter-spacing:.35em;color:var(--red);text-transform:uppercase}
+header p{margin:4px 0 0;color:#6b4a63}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px}
+.tab,.pill{font:inherit;cursor:pointer;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:9px 20px;font-weight:500;transition:.2s}
+.tab:hover,.pill:hover{background:var(--sakura)}
+.tab.active,.pill.on{background:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:0 16px;position:relative;z-index:2}
+.panel{display:none;background:rgba(255,255,255,.88);border:2px solid var(--pink);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(200,56,43,.12)}
+.panel.active{display:block;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+h2{font-family:"Noto Serif JP",serif;margin-top:0;color:var(--night);border-bottom:3px solid var(--red);display:inline-block;padding-bottom:4px}
+.switch,.row{display:flex;gap:10px;justify-content:center;align-items:center;margin:12px 0}
+.hint{color:#6b4a63;text-align:center;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.k{background:#fff;border:2px solid var(--pink);border-radius:14px;padding:10px 0;cursor:pointer;font-family:"Noto Serif JP",serif;font-size:1.9rem;color:var(--night);transition:.15s}
+.k small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:.8rem;color:var(--red)}
+.k:hover{transform:translateY(-3px) rotate(-2deg);background:var(--sakura);border-color:var(--red)}
+.card{margin:16px auto;max-width:420px;min-height:200px;background:linear-gradient(135deg,var(--night),#5a2f5f);color:#fff;border:3px solid var(--gold);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-align:center;padding:16px}
+.jp{font-family:"Noto Serif JP",serif;font-size:3rem}
+#cardBack{font-size:1.2rem;min-height:2.6em}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{font:inherit;font-size:1.1rem;padding:12px;border:2px solid var(--pink);background:#fff;border-radius:12px;cursor:pointer}
+.opt:hover{background:var(--sakura)}
+.opt.ok{background:#c9f0d3;border-color:#2d8a4e}.opt.bad{background:#ffd0cc;border-color:var(--red)}
+.q{font-family:"Noto Serif JP",serif;font-size:2.4rem;text-align:center;color:var(--night)}
+.big{text-align:center;font-size:1.3rem}
+form{display:grid;gap:10px;max-width:420px;margin:0 auto 16px}
+label{display:grid;gap:4px;font-weight:500}
+input,select{font:inherit;padding:10px;border:2px solid var(--pink);border-radius:10px}
+.err{color:var(--red);font-weight:500;min-height:1.2em;margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--night);color:#fff}th,td{padding:9px;text-align:left;border-bottom:1px solid var(--pink)}
+.pagoda{position:fixed;bottom:0;right:2%;width:120px;fill:var(--night);opacity:.85;z-index:1}
+.pagoda path:first-child{stroke:var(--night);stroke-width:2;fill:none}
+footer{text-align:center;color:#6b4a63;padding:24px 0 0;font-size:.85rem}
+@media(max-width:560px){.pagoda{width:80px}.torii{width:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
